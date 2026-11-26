@@ -1,0 +1,47 @@
+from collections import deque
+
+# Graph using adjacency list
+graph = {
+    'A': ['B', 'C'],
+    'B': ['D', 'E'],
+    'C': ['F'],
+    'D': [],
+    'E': ['F'],
+    'F': []
+}
+
+
+# DFS - Depth First Search
+def dfs(graph, start, visited=None):
+    if visited is None:
+        visited = set()
+
+    visited.add(start)
+    print(start, end=" ")
+
+    for node in graph[start]:
+        if node not in visited:
+            dfs(graph, node, visited)
+
+
+# BFS - Breadth First Search
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+
+    while queue:
+        node = queue.popleft()
+        print(node, end=" ")
+
+        for neighbour in graph[node]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+
+
+print("DFS:")
+dfs(graph, 'A')
+
+print("\nBFS:")
+bfs(graph, 'A')
